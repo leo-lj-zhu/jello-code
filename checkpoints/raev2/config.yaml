@@ -36,4 +36,4 @@ paper:
   state: state.json
   genome_sha256: 983b1040e3f7e99f65c62c2b81e48bc728cf9b44a4a4656ef5221202c3247506
   block_calls: 291
-  hf_repo: JELLO-Loop-DiTs/jello-raev2-siglip2-b
+  hf_repo: jello-diffusion/jello-raev2-siglip2-b

@@ -37,4 +37,4 @@ paper:
   state: state.json
   genome_sha256: 9761b71d94232d19017cb4588eba920a66effec13d46a267094c2eac23f8d235
   block_calls: 1124
-  hf_repo: JELLO-Loop-DiTs/jello-pixelumm
+  hf_repo: jello-diffusion/jello-pixelumm

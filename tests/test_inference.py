@@ -48,12 +48,14 @@ def test_all_released_checkpoints_validate_with_plan(config_path: Path):
     assert cli_plan["hf_repo"] == plan["hf_repo"]
 
 
-def test_checkpoint_shorthand_hf_repo_and_variant_lookup():
+@pytest.mark.parametrize("org", ["jello-diffusion", "JELLO-Loop-DiTs"])
+def test_checkpoint_shorthand_hf_repo_and_variant_lookup(org):
     by_short = JelloInference.from_checkpoint("raev2", device="cpu")
-    by_hf = JelloInference.from_checkpoint("JELLO-Loop-DiTs/jello-raev2-siglip2-b", device="cpu")
+    by_hf = JelloInference.from_checkpoint(f"{org}/jello-raev2-siglip2-b", device="cpu")
     assert by_short.spec.block_calls == 291
     assert by_hf.spec.block_calls == 291
-    assert by_short.spec.hf_repo == "JELLO-Loop-DiTs/jello-raev2-siglip2-b"
+    assert by_hf.spec.hf_repo == by_short.spec.hf_repo
+    assert by_short.spec.hf_repo == "jello-diffusion/jello-raev2-siglip2-b"
     assert by_short.spec.state_dir == (REPO_ROOT / "checkpoints" / "raev2" / "learned_states").resolve()
 
     base = JelloInference.from_checkpoint("scale_rae_2_4b", device="cpu")
@@ -62,11 +64,11 @@ def test_checkpoint_shorthand_hf_repo_and_variant_lookup():
     assert base.spec.block_calls == 468
     assert curr.spec.block_calls == 473
     assert lg.spec.block_calls == 820
-    assert lg.spec.hf_repo == "JELLO-Loop-DiTs/jello-scale-rae-dit-2.4b"
+    assert lg.spec.hf_repo == "jello-diffusion/jello-scale-rae-dit-2.4b"
 
 
 def test_hf_downloaded_folder_layout_auto_resolved(tmp_path):
-    """Simulate a standalone `hf download JELLO-Loop-DiTs/jello-raev2-siglip2-b` folder."""
+    """Simulate a standalone `hf download jello-diffusion/jello-raev2-siglip2-b` folder."""
 
     src = REPO_ROOT / "checkpoints" / "raev2"
     hf_dir = tmp_path / "jello-raev2"
@@ -106,7 +108,7 @@ def test_missing_weights_error_mentions_hf_commands():
     with pytest.raises(FileNotFoundError) as exc_info:
         pipe.load()
     msg = str(exc_info.value)
-    assert "JELLO-Loop-DiTs/jello-raev2-siglip2-b" in msg
+    assert "jello-diffusion/jello-raev2-siglip2-b" in msg
     assert "scripts/download_checkpoints.py raev2" in msg
     assert "--download" in msg
 
@@ -131,7 +133,7 @@ def test_download_checkpoints_cli_list_and_dry_run():
         check=True,
     )
     assert len(dry_proc.stdout.strip().splitlines()) == len(CHECKPOINT_HF_REPOS)
-    assert 'hf download JELLO-Loop-DiTs/jello-minit2i-b16 --include "learned_states/*" --local-dir checkpoints/minit2i' in dry_proc.stdout
+    assert 'hf download jello-diffusion/jello-minit2i-b16 --include "learned_states/*" --local-dir checkpoints/minit2i' in dry_proc.stdout
 
 
 def test_from_files_no_loop_and_custom_schedule(tmp_path):

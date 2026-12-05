@@ -7,7 +7,7 @@ Supports three ways of constructing a pipeline:
        from jello import JelloInference
 
        pipe = JelloInference.from_checkpoint("raev2", device="cuda")
-       pipe.download()  # downloads learned_states/ from JELLO-Loop-DiTs if missing
+       pipe.download()  # downloads learned_states/ from jello-diffusion if missing
        images = pipe.generate(["a red bicycle leaning against a stone wall"], seeds=[0])
 
 2. **Finished training run directory** (e.g. ``runs/raev2`` from ``scripts/train.py``):
@@ -50,15 +50,18 @@ DEFAULT_CHECKPOINTS_DIR = REPO_ROOT / "checkpoints"
 
 #: Official Hugging Face model repositories for the released JELLO checkpoints.
 CHECKPOINT_HF_REPOS: dict[str, str] = {
-    "scale_rae_2_4b": "JELLO-Loop-DiTs/jello-scale-rae-dit-2.4b",
-    "scale_rae_9_8b": "JELLO-Loop-DiTs/jello-scale-rae-dit-9.8b",
-    "raev2": "JELLO-Loop-DiTs/jello-raev2-siglip2-b",
-    "minit2i": "JELLO-Loop-DiTs/jello-minit2i-b16",
-    "minit2i_mf": "JELLO-Loop-DiTs/jello-minit2i-meanflow",
-    "pixelumm": "JELLO-Loop-DiTs/jello-pixelumm",
+    "scale_rae_2_4b": "jello-diffusion/jello-scale-rae-dit-2.4b",
+    "scale_rae_9_8b": "jello-diffusion/jello-scale-rae-dit-9.8b",
+    "raev2": "jello-diffusion/jello-raev2-siglip2-b",
+    "minit2i": "jello-diffusion/jello-minit2i-b16",
+    "minit2i_mf": "jello-diffusion/jello-minit2i-meanflow",
+    "pixelumm": "jello-diffusion/jello-pixelumm",
 }
+# Also accept repository IDs copied from the initial release.
 _HF_REPO_TO_CHECKPOINT: dict[str, str] = {
-    repo.lower(): name for name, repo in CHECKPOINT_HF_REPOS.items()
+    repo_id: name
+    for name, repo in CHECKPOINT_HF_REPOS.items()
+    for repo_id in (repo.lower(), f"jello-loop-dits/{repo.split('/', 1)[1]}")
 }
 
 
@@ -246,7 +249,7 @@ def _resolve_checkpoint_target(checkpoint: str | Path) -> Path:
     short = DEFAULT_CHECKPOINTS_DIR / raw
     if short.exists():
         return short.resolve()
-    # Official Hugging Face repo ID (e.g. "JELLO-Loop-DiTs/jello-raev2-siglip2-b")
+    # Official Hugging Face repo ID (e.g. "jello-diffusion/jello-raev2-siglip2-b")
     mapped = _HF_REPO_TO_CHECKPOINT.get(raw.lower())
     if mapped is not None:
         candidate = DEFAULT_CHECKPOINTS_DIR / mapped
@@ -271,7 +274,7 @@ def download_checkpoint(
     checkpoint:
         Checkpoint short name (e.g. ``"raev2"``), local checkpoint folder
         (``"checkpoints/raev2"``), or Hugging Face repo ID
-        (``"JELLO-Loop-DiTs/jello-raev2-siglip2-b"``).
+        (``"jello-diffusion/jello-raev2-siglip2-b"``).
     dest:
         Destination directory. Defaults to ``checkpoints/<name>``.
     hf_repo:
@@ -416,7 +419,7 @@ def resolve_checkpoint(
 
     Examples: ``"raev2"``, ``"checkpoints/raev2"``,
     ``"checkpoints/scale_rae_2_4b/loop_guidance.yaml"``, or
-    ``"JELLO-Loop-DiTs/jello-raev2-siglip2-b"``.
+    ``"jello-diffusion/jello-raev2-siglip2-b"``.
     When a directory (or short name) is given, ``variant`` selects
     ``<variant>.yaml`` (default ``config.yaml``).
     """

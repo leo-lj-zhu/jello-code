@@ -37,4 +37,4 @@ paper:
   state: state.json
   genome_sha256: e025b646a418b1ce2d7d9282b8c154bf1fcb0efc59ad05b7cf00270c5f45368d
   block_calls: 361
-  hf_repo: JELLO-Loop-DiTs/jello-minit2i-b16
+  hf_repo: jello-diffusion/jello-minit2i-b16

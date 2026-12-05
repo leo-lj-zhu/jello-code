@@ -37,4 +37,4 @@ paper:
   state: state.json
   genome_sha256: f02cb14d2a72840974085ecf5cd746292f6cfa8f848ec6ce26623b9c1837af6e
   block_calls: 452
-  hf_repo: JELLO-Loop-DiTs/jello-scale-rae-dit-9.8b
+  hf_repo: jello-diffusion/jello-scale-rae-dit-9.8b

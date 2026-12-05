@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://jello-diffusion.github.io/"><img src="https://img.shields.io/badge/Project-Website-2563eb.svg" alt="Project Website"></a>
-  <a href="https://huggingface.co/JELLO-Loop-DiTs"><img src="https://img.shields.io/badge/Checkpoints-Hugging%20Face-f59e0b.svg" alt="Hugging Face Checkpoints"></a>
+  <a href="https://huggingface.co/jello-diffusion"><img src="https://img.shields.io/badge/Checkpoints-Hugging%20Face-f59e0b.svg" alt="Hugging Face Checkpoints"></a>
   <!-- Update arXiv link once published -->
   <a href="#"><img src="https://img.shields.io/badge/Paper-arXiv%20(coming%20soon)-b31b1b.svg" alt="arXiv"></a>
 </p>
@@ -34,16 +34,16 @@ At inference time, JELLO runs a single forward pass with the learned schedule an
 
 ## Checkpoints & Inference
 
-Each backbone's learned **loop schedule** (`schedule.json`), **loop gates** (`state.json`), and **config** (`config.yaml`) are checked into [`checkpoints/`](checkpoints/README.md). The trained **NoRA adapter weights and frozen SVD bases** (`learned_states/`) are hosted on Hugging Face under [**`JELLO-Loop-DiTs`**](https://huggingface.co/JELLO-Loop-DiTs):
+Each backbone's learned **loop schedule** (`schedule.json`), **loop gates** (`state.json`), and **config** (`config.yaml`) are checked into [`checkpoints/`](checkpoints/README.md). The trained **NoRA adapter weights and frozen SVD bases** (`learned_states/`) are hosted on Hugging Face under [**`jello-diffusion`**](https://huggingface.co/jello-diffusion):
 
 | Backbone | Checkpoint Name | Steps / Block Calls | Hugging Face Weights | Base Model Setup |
 | --- | --- | :---: | --- | --- |
-| MiniT2I B/16 | `minit2i` | 20 / 361 | [`JELLO-Loop-DiTs/jello-minit2i-b16`](https://huggingface.co/JELLO-Loop-DiTs/jello-minit2i-b16) | Auto-downloads (`--group minit2i`) |
-| MiniT2I B/16 MeanFlow | `minit2i_mf` | 3 / 57 | [`JELLO-Loop-DiTs/jello-minit2i-meanflow`](https://huggingface.co/JELLO-Loop-DiTs/jello-minit2i-meanflow) | Convert JAX weights ([see Setup](#setup)) |
-| RAEv2 SigLIP2-B | `raev2` | 8 / 291 | [`JELLO-Loop-DiTs/jello-raev2-siglip2-b`](https://huggingface.co/JELLO-Loop-DiTs/jello-raev2-siglip2-b) | Clone `diffusion-bench/` ([see Setup](#setup)) |
-| Scale-RAE DiT-2.4B | `scale_rae_2_4b` | 11 / 468 | [`JELLO-Loop-DiTs/jello-scale-rae-dit-2.4b`](https://huggingface.co/JELLO-Loop-DiTs/jello-scale-rae-dit-2.4b) | Clone `Scale-RAE/` ([see Setup](#setup)) |
-| Scale-RAE DiT-9.8B | `scale_rae_9_8b` | 11 / 452 | [`JELLO-Loop-DiTs/jello-scale-rae-dit-9.8b`](https://huggingface.co/JELLO-Loop-DiTs/jello-scale-rae-dit-9.8b) | Clone `Scale-RAE/` ([see Setup](#setup)) |
-| PixelUMM (512 px) | `pixelumm` | 28 / 1124 | [`JELLO-Loop-DiTs/jello-pixelumm`](https://huggingface.co/JELLO-Loop-DiTs/jello-pixelumm) | Clone `PixelUMM/` + weights ([see Setup](#setup)) |
+| MiniT2I B/16 | `minit2i` | 20 / 361 | [`jello-diffusion/jello-minit2i-b16`](https://huggingface.co/jello-diffusion/jello-minit2i-b16) | Auto-downloads (`--group minit2i`) |
+| MiniT2I B/16 MeanFlow | `minit2i_mf` | 3 / 57 | [`jello-diffusion/jello-minit2i-meanflow`](https://huggingface.co/jello-diffusion/jello-minit2i-meanflow) | Convert JAX weights ([see Setup](#setup)) |
+| RAEv2 SigLIP2-B | `raev2` | 8 / 291 | [`jello-diffusion/jello-raev2-siglip2-b`](https://huggingface.co/jello-diffusion/jello-raev2-siglip2-b) | Clone `diffusion-bench/` ([see Setup](#setup)) |
+| Scale-RAE DiT-2.4B | `scale_rae_2_4b` | 11 / 468 | [`jello-diffusion/jello-scale-rae-dit-2.4b`](https://huggingface.co/jello-diffusion/jello-scale-rae-dit-2.4b) | Clone `Scale-RAE/` ([see Setup](#setup)) |
+| Scale-RAE DiT-9.8B | `scale_rae_9_8b` | 11 / 452 | [`jello-diffusion/jello-scale-rae-dit-9.8b`](https://huggingface.co/jello-diffusion/jello-scale-rae-dit-9.8b) | Clone `Scale-RAE/` ([see Setup](#setup)) |
+| PixelUMM (512 px) | `pixelumm` | 28 / 1124 | [`jello-diffusion/jello-pixelumm`](https://huggingface.co/jello-diffusion/jello-pixelumm) | Clone `PixelUMM/` + weights ([see Setup](#setup)) |
 
 ### Quickstart (MiniT2I B/16)
 
@@ -59,7 +59,7 @@ source .venv/bin/activate
 # 2. Download the JELLO weights + NoRA basis into checkpoints/minit2i/
 python scripts/download_checkpoints.py minit2i
 # Equivalent hf CLI command:
-#   hf download JELLO-Loop-DiTs/jello-minit2i-b16 --include "learned_states/*" --local-dir checkpoints/minit2i
+#   hf download jello-diffusion/jello-minit2i-b16 --include "learned_states/*" --local-dir checkpoints/minit2i
 
 # 3. Generate an image (or pass --plan to verify files on CPU without loading models)
 python scripts/infer.py \
@@ -81,7 +81,7 @@ python scripts/infer.py \
   --output runs/samples/scale_rae_lg.png
 
 # Generate from a standalone Hugging Face download directory anywhere on disk
-hf download JELLO-Loop-DiTs/jello-raev2-siglip2-b --local-dir /path/to/jello-raev2
+hf download jello-diffusion/jello-raev2-siglip2-b --local-dir /path/to/jello-raev2
 python scripts/infer.py \
   --config configs/train/raev2.yaml \
   --schedule /path/to/jello-raev2/schedule.json \
@@ -108,7 +108,7 @@ Or call the Python API directly:
 from jello import JelloInference
 
 pipe = JelloInference.from_checkpoint("minit2i", device="cuda")
-pipe.download()  # downloads learned_states/ from JELLO-Loop-DiTs if not already present
+pipe.download()  # downloads learned_states/ from jello-diffusion if not already present
 images = pipe.generate(["a red bicycle leaning against a stone wall"], seeds=[0])
 images[0][0].save("out.png")
 ```
@@ -162,7 +162,7 @@ All searches place NoRA adapters on every attention and MLP projection (outer ra
 │   │   └── tts/            # Test-time scaling configs (BoN, PSP, GLASS + FKS)
 │   └── video/              # PixelUMM zero-shot text-to-video transfer config
 ├── scripts/                # Entry points
-│   ├── download_checkpoints.py  # Download JELLO weights & NoRA bases from JELLO-Loop-DiTs on HF
+│   ├── download_checkpoints.py  # Download JELLO weights & NoRA bases from jello-diffusion on HF
 │   ├── infer.py            # Unified inference CLI (checkpoints, training runs, or custom weights)
 │   ├── train.py            # Run JELLO evolutionary search (or CPU smoke test)
 │   ├── train_minit2i_stage2.py

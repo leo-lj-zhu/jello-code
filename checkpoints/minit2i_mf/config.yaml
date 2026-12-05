@@ -38,4 +38,4 @@ paper:
   state: state.json
   genome_sha256: d6ba0d00312146fc272169f379629215af5991690f84bdbe3c1a357d2e531120
   block_calls: 57
-  hf_repo: JELLO-Loop-DiTs/jello-minit2i-meanflow
+  hf_repo: jello-diffusion/jello-minit2i-meanflow

@@ -5,7 +5,7 @@ Each ``checkpoints/<model>/`` folder in this repository already contains the
 learned loop schedule (``schedule.json``), learned loop gates & adapter metadata
 (``state.json``), and inference config (``config.yaml``). This script downloads
 the corresponding ``learned_states/`` directory (trained NoRA weights + frozen
-SVD basis) from ``https://huggingface.co/JELLO-Loop-DiTs``.
+SVD basis) from ``https://huggingface.co/jello-diffusion``.
 
 Examples
 --------
@@ -33,7 +33,7 @@ from jello.inference import (  # noqa: E402
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Download JELLO learned weights and NoRA bases from JELLO-Loop-DiTs on Hugging Face.",
+        description="Download JELLO learned weights and NoRA bases from jello-diffusion on Hugging Face.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
