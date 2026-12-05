@@ -1,0 +1,23 @@
+# Scale-RAE 2.4B adapters-only ablation (same protocol as RAEv2).
+base: raev2.yaml
+search_config: configs/train/scale_rae_2_4b.yaml
+num_blocks: 32
+defaults:
+  adaln_offsets: true
+  learning_rate: 5.0e-05
+stages:
+  smoke:
+    noloop_steps:
+    - 16
+    arms:
+    - name: smoke_K16
+      noloop_K: 16
+  main:
+    noloop_steps:
+    - 16
+    arms:
+    - name: adapt_K16_s0
+      noloop_K: 16
+    - name: adapt_K16_s1
+      noloop_K: 16
+      adapt_seed: 1

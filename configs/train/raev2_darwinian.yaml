@@ -1,0 +1,7 @@
+# Inheritance control ("Darwinian" in the paper): each genome trains fresh adapters; trained weights are not passed to children.
+base: raev2.yaml
+name: raev2_darwinian
+search:
+  inheritance: baldwinian
+  adaptation_seed: 2
+  seed: 2

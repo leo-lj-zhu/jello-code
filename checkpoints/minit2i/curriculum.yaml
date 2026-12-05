@@ -1,0 +1,39 @@
+evaluation:
+  denoising_steps: 20
+  device: cuda
+  dtype: bfloat16
+  guidance_scale: 2.5
+  height: 512
+  loop_damping: block
+  minit2i_attention: sdpa
+  minit2i_revision: 5b4da2870d1554992670d1005567e9d55b1b37bb
+  model_name: minit2i_b16
+  num_blocks: 17
+  pipeline_name: minit2i
+  pipeline_weights: MiniT2I/MiniT2I
+  rae_adapter_adaln_offsets: false
+  rae_adapter_alpha: 4.0
+  rae_adapter_init_scale: 1.0
+  rae_adapter_init_seed: 0
+  rae_adapter_lora_init: nora
+  rae_adapter_nora_method: device_lowrank
+  rae_adapter_nora_rank: 192
+  rae_adapter_rank: 4
+  rae_adapter_targets:
+  - img_qkv
+  - txt_qkv
+  - img_attn_proj
+  - txt_attn_proj
+  - img_mlp.w1
+  - img_mlp.w2
+  - img_mlp.w3
+  - txt_mlp.w1
+  - txt_mlp.w2
+  - txt_mlp.w3
+  transformer_weights: MiniT2I/MiniT2I
+  width: 512
+paper:
+  schedule: curriculum.schedule.json
+  state: curriculum.state.json
+  genome_sha256: 9b436937672a823f9b20944baa3aa7608b26d4bfdc4224e0b29658bd70c00438
+  block_calls: 345

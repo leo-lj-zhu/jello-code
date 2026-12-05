@@ -1,0 +1,41 @@
+{
+  "num_blocks": 17,
+  "num_steps": 3,
+  "step_genomes": [
+    {
+      "num_blocks": 17,
+      "loops": [
+        {
+          "start": 8,
+          "end": 9,
+          "extra_repeats": 1
+        }
+      ]
+    },
+    {
+      "num_blocks": 17,
+      "loops": [
+        {
+          "start": 8,
+          "end": 8,
+          "extra_repeats": 1
+        }
+      ]
+    },
+    {
+      "num_blocks": 17,
+      "loops": [
+        {
+          "start": 3,
+          "end": 3,
+          "extra_repeats": 1
+        },
+        {
+          "start": 16,
+          "end": 16,
+          "extra_repeats": 2
+        }
+      ]
+    }
+  ]
+}

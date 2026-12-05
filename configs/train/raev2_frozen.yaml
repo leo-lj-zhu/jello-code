@@ -1,0 +1,14 @@
+# Inheritance control ("frozen GA" in the paper): no inner-loop training; the GA searches loops on the frozen backbone.
+base: raev2.yaml
+name: raev2_frozen
+evaluation:
+  batch_size: 16
+  rae_carry_optimizer_state: false
+  rae_ema_sigma_rels: []
+  workers_per_device: 3
+search:
+  inheritance: reset
+  inner_steps: 0
+  adaptation_seed: 2
+  seed: 2
+  rescore_inner_steps: null

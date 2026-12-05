@@ -1,0 +1,94 @@
+{
+  "num_blocks": 30,
+  "num_steps": 8,
+  "step_genomes": [
+    {
+      "num_blocks": 30,
+      "loops": [
+        {
+          "start": 8,
+          "end": 8,
+          "extra_repeats": 1
+        },
+        {
+          "start": 18,
+          "end": 22,
+          "extra_repeats": 1
+        },
+        {
+          "start": 28,
+          "end": 28,
+          "extra_repeats": 1
+        }
+      ]
+    },
+    {
+      "num_blocks": 30,
+      "loops": [
+        {
+          "start": 28,
+          "end": 28,
+          "extra_repeats": 1
+        }
+      ]
+    },
+    {
+      "num_blocks": 30,
+      "loops": [
+        {
+          "start": 22,
+          "end": 22,
+          "extra_repeats": 1
+        },
+        {
+          "start": 28,
+          "end": 28,
+          "extra_repeats": 2
+        }
+      ]
+    },
+    {
+      "num_blocks": 30,
+      "loops": [
+        {
+          "start": 22,
+          "end": 22,
+          "extra_repeats": 1
+        },
+        {
+          "start": 28,
+          "end": 28,
+          "extra_repeats": 1
+        }
+      ]
+    },
+    {
+      "num_blocks": 30,
+      "loops": [
+        {
+          "start": 16,
+          "end": 16,
+          "extra_repeats": 1
+        }
+      ]
+    },
+    {
+      "num_blocks": 30,
+      "loops": []
+    },
+    {
+      "num_blocks": 30,
+      "loops": []
+    },
+    {
+      "num_blocks": 30,
+      "loops": [
+        {
+          "start": 19,
+          "end": 19,
+          "extra_repeats": 1
+        }
+      ]
+    }
+  ]
+}

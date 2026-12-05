@@ -1,0 +1,215 @@
+comparison:
+  model_name: raev2_siglip2_b
+  transformer_weights: diffusion-bench/diffusion-bench
+  height: 256
+  width: 256
+  denoising_steps: 6
+  bon_samples: 2
+  methods:
+  - bon
+  - psp
+  - glass_fks
+  prompts: prompts/ImageRewardPrompts.txt
+  num_prompts: 100
+  start_seed: 7654321
+  seed_step: 1
+  reward_name: ImageReward-v1.0
+  loop_genome: null
+  transition:
+    num_transitions: 4
+    boundary_steps:
+    - 2
+    - 3
+    - 4
+    rho: 0.4
+    potential: max
+    reward_scale: 10.0
+    ess_threshold: 1.0
+    inner_solver: euler
+    reuse_preview: true
+  runtime:
+    device: cuda
+    dtype: bfloat16
+    guidance_scale: 1.0
+    num_blocks: 30
+    transformer_weights: diffusion-bench/diffusion-bench
+    pipeline_weights: diffusion-bench/diffusion-bench
+    pipeline_name: diffusionbench_rae
+    diffusionbench_code_path: diffusion-bench
+    diffusionbench_revision: a4a0f5c22e70f7f253f47a5250b478ae5084acd7
+    diffusionbench_timestep_shift: 6.928203230275509
+    matmul_precision: high
+    batch_size: 64
+    record_batch: 32
+    score_batch_size: 32
+tts:
+  reference_block_calls: 382
+  budgets:
+    main:
+      bon:
+        num_steps: 6
+        num_candidates: 2
+      psp:
+        num_steps: 6
+        num_candidates: 2
+        initial_candidates: 4
+        prune_steps:
+        - 1
+        - 4
+        keep_counts:
+        - 2
+        - 1
+      glass_fks:
+        num_steps: 6
+        num_particles: 2
+        num_transitions: 4
+        boundary_steps:
+        - 2
+        - 3
+        - 4
+        rho: 0.4
+        potential: max
+        reward_scale: 10.0
+        ess_threshold: 1.0
+        inner_solver: euler
+        reuse_preview: true
+    dense:
+      bon:
+        num_steps: 17
+        num_candidates: 4
+      psp:
+        num_steps: 17
+        num_candidates: 4
+        initial_candidates: 8
+        prune_steps:
+        - 4
+        - 9
+        keep_counts:
+        - 4
+        - 2
+      glass_fks:
+        num_steps: 17
+        num_particles: 4
+        num_transitions: 4
+        boundary_steps:
+        - 4
+        - 8
+        - 13
+        rho: 0.4
+        potential: max
+        reward_scale: 10.0
+        ess_threshold: 1.0
+        inner_solver: euler
+        reuse_preview: true
+    paper_dense_n2:
+      bon:
+        num_steps: 10
+        num_candidates: 2
+      psp:
+        num_steps: 10
+        num_candidates: 2
+        initial_candidates: 4
+        prune_steps:
+        - 2
+        - 6
+        keep_counts:
+        - 2
+        - 1
+      glass_fks:
+        num_steps: 10
+        num_particles: 2
+        num_transitions: 4
+        boundary_steps:
+        - 2
+        - 5
+        - 8
+        rho: 0.4
+        potential: max
+        reward_scale: 10.0
+        ess_threshold: 1.0
+        inner_solver: euler
+        reuse_preview: true
+    paper_dense_n4:
+      bon:
+        num_steps: 10
+        num_candidates: 4
+      psp:
+        num_steps: 10
+        num_candidates: 4
+        initial_candidates: 8
+        prune_steps:
+        - 2
+        - 6
+        keep_counts:
+        - 4
+        - 2
+      glass_fks:
+        num_steps: 10
+        num_particles: 4
+        num_transitions: 4
+        boundary_steps:
+        - 2
+        - 5
+        - 8
+        rho: 0.4
+        potential: max
+        reward_scale: 10.0
+        ess_threshold: 1.0
+        inner_solver: euler
+        reuse_preview: true
+    paper_eam_n2:
+      bon:
+        num_steps: 9
+        num_candidates: 2
+      psp:
+        num_steps: 9
+        num_candidates: 2
+        initial_candidates: 4
+        prune_steps:
+        - 2
+        - 5
+        keep_counts:
+        - 2
+        - 1
+      glass_fks:
+        num_steps: 9
+        num_particles: 2
+        num_transitions: 4
+        boundary_steps:
+        - 2
+        - 4
+        - 7
+        rho: 0.4
+        potential: max
+        reward_scale: 10.0
+        ess_threshold: 1.0
+        inner_solver: euler
+        reuse_preview: true
+    paper_eam_n4:
+      bon:
+        num_steps: 9
+        num_candidates: 4
+      psp:
+        num_steps: 9
+        num_candidates: 4
+        initial_candidates: 8
+        prune_steps:
+        - 2
+        - 5
+        keep_counts:
+        - 4
+        - 2
+      glass_fks:
+        num_steps: 9
+        num_particles: 4
+        num_transitions: 4
+        boundary_steps:
+        - 2
+        - 4
+        - 7
+        rho: 0.4
+        potential: max
+        reward_scale: 10.0
+        ess_threshold: 1.0
+        inner_solver: euler
+        reuse_preview: true

@@ -1,0 +1,38 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env
+.venv*/
+.cache/
+
+# Outputs and local downloads (anchored to repo root)
+/runs/
+/inputs/
+/models/
+/results/
+/learned_states/
+/shared_scratch/
+
+# External upstream clones (anchored to repo root so checkpoints/pixelumm/ is tracked)
+/Scale-RAE/
+/diffusion-bench/
+/PixelUMM/
+/HiDream-O1-Image/
+/VBench/
+/vbench/
+/geneval/
+/GenEval2/
+/ELLA/
+
+# Large model weights, NoRA bases, and HF repo card files downloaded into checkpoints/
+checkpoints/*/learned_states/
+checkpoints/*/weights/
+checkpoints/*/nora_basis/
+checkpoints/*/README.md
+checkpoints/*/.gitattributes
+*.safetensors
+*.pt
+*.pth

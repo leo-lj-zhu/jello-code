@@ -1,0 +1,12 @@
+# Scale-RAE 9.8B: the 2.4B search with the larger DiT, fewer prompts and a smaller population.
+base: scale_rae_2_4b.yaml
+name: scale_rae_9_8b
+evaluation:
+  model_name: scale_rae_dit9_8b
+  transformer_weights: nyu-visionx/Scale-RAE-Qwen7B_DiT9.8B
+  num_prompts: 60
+  train_fraction: 0.67
+  rae_offload_llm: true
+  rae_adapt_micro_batch_call_budget: 3200
+search:
+  population_size: 32

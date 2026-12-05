@@ -1,0 +1,33 @@
+{
+  "adapter": {
+    "adaln_offsets": false,
+    "alpha": 4.0,
+    "init_scale": 1.0,
+    "init_seed": 0,
+    "lora_init": "nora",
+    "nora_method": "device_lowrank",
+    "nora_rank": 192,
+    "rank": 4,
+    "targets": [
+      "img_qkv",
+      "txt_qkv",
+      "img_attn_proj",
+      "txt_attn_proj",
+      "img_mlp.w1",
+      "img_mlp.w2",
+      "img_mlp.w3",
+      "txt_mlp.w1",
+      "txt_mlp.w2",
+      "txt_mlp.w3"
+    ]
+  },
+  "adapter_ref": "learned_states/e74b1cc6bfac426d2c641e48aec1fc10780aa7b03c857ad4f3d96a898cc53a6e.safetensors",
+  "adapter_sha256": "e74b1cc6bfac426d2c641e48aec1fc10780aa7b03c857ad4f3d96a898cc53a6e",
+  "gates": {
+    "step:0:loop:8:9:1": 1.0038455724716187,
+    "step:1:loop:8:8:1": 1.0064982175827026,
+    "step:2:loop:16:16:2": 0.9961868524551392,
+    "step:2:loop:3:3:1": 0.9976875185966492
+  },
+  "schema": "loop_dit_rae_adapter_state_v1"
+}

@@ -1,0 +1,20 @@
+# MiniT2I adapters-only ablation (same protocol as RAEv2).
+base: raev2.yaml
+search_config: configs/train/minit2i.yaml
+num_blocks: 17
+stages:
+  smoke:
+    noloop_steps:
+    - 22
+    arms:
+    - name: smoke_K22
+      noloop_K: 22
+  main:
+    noloop_steps:
+    - 22
+    arms:
+    - name: adapt_K22_s0
+      noloop_K: 22
+    - name: adapt_K22_s1
+      noloop_K: 22
+      adapt_seed: 1

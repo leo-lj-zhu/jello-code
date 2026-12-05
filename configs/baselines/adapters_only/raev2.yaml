@@ -1,0 +1,58 @@
+search_config: configs/train/raev2.yaml
+num_blocks: 30
+protocol:
+  eval_seed_offset: 7654321
+  eval_images_per_prompt: 1
+  adapt_seed_offset: 5000000
+  calibration_seed_offset: 6000000
+  eval_at:
+  - 32
+  - 64
+  - 96
+  - 128
+  - 160
+  - 192
+  - 224
+  - 256
+  - 288
+  - 320
+  - 352
+  - 384
+  - 416
+  - 448
+  - 480
+  - 512
+defaults:
+  init: nora
+  rank: 4
+  nora_rank: 192
+  alpha: 4.0
+  adaln_offsets: false
+  learning_rate: 0.0001
+  gate_lr: 0.001
+  batch_size: 4
+  steps_per_round: 4
+  total_updates: 512
+  weight_decay: 0.0
+  grad_clip: 1.0
+  adapt_seed: 0
+stages:
+  smoke:
+    noloop_steps:
+    - 10
+    defaults:
+      total_updates: 8
+      eval_at:
+      - 8
+    arms:
+    - name: smoke_K10
+      noloop_K: 10
+  main:
+    noloop_steps:
+    - 10
+    arms:
+    - name: adapt_K10_s0
+      noloop_K: 10
+    - name: adapt_K10_s1
+      noloop_K: 10
+      adapt_seed: 1

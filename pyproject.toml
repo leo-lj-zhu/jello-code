@@ -1,0 +1,119 @@
+[project]
+name = "jello"
+version = "0.1.0"
+description = "JELLO: Learning to Loop Diffusion Transformers for Reward Alignment"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Leo Zhu" },
+    { name = "Abhinav Shrivastava" },
+    { name = "Anirud Aggarwal" },
+]
+requires-python = ">=3.10"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["jello", "jello.*"]
+
+[tool.setuptools.package-data]
+"jello.search" = ["*.json"]
+
+[dependency-groups]
+smoke = ["Pillow", "PyYAML==6.0.2"]
+dev = [
+    { include-group = "smoke" },
+    "pytest>=8",
+]
+pytorch = ["torch==2.9.1", "torchvision==0.24.1"]
+generator = [
+    { include-group = "smoke" },
+    { include-group = "pytorch" },
+    "accelerate==1.10.1",
+    "calflops",
+    "clip @ git+https://github.com/openai/CLIP.git@d05afc436d78f1c48dc0dbf8e5980a9d471f35f6",
+    "datasets==2.21.0",
+    "einops==0.8.1",
+    "fairscale==0.4.13",
+    "ftfy",
+    "huggingface-hub>=0.34,<1",
+    "image-reward==1.5",
+    "imageio-ffmpeg",
+    "matplotlib",
+    "numpy==1.26.4",
+    "omegaconf",
+    "protobuf",
+    "pyarrow==20.0.0",
+    "safetensors",
+    "sentencepiece",
+]
+minit2i = [
+    { include-group = "generator" },
+    "diffusers==0.37.1",
+    "timm==0.6.13",
+    "transformers==4.56.1",
+]
+raev2 = [
+    { include-group = "generator" },
+    "diffusers==0.35.1",
+    "timm==1.0.20",
+    "transformers==4.57.1",
+]
+scale-rae = [
+    { include-group = "generator" },
+    "colorama",
+    "diffusers==0.31.0",
+    "einops-exts",
+    "ezcolorlog",
+    "open-clip-torch",
+    "peft==0.13.2",
+    "shortuuid",
+    "timm==0.9.16",
+    "transformers==4.46.3",
+]
+pixelumm = [
+    { include-group = "generator" },
+    "diffusers==0.37.1",
+    "timm==0.6.13",
+    "transformers==4.57.1",
+]
+hidream-o1 = [
+    { include-group = "generator" },
+    "diffusers==0.37.1",
+    "timm==0.6.13",
+    "transformers==4.57.1",
+]
+meanflow-convert = [
+    "jax==0.6.2",
+    "numpy==1.26.4",
+    "orbax-checkpoint==0.11.5",
+]
+hpsv3 = [
+    { include-group = "pytorch" },
+    "accelerate==1.10.1",
+    "datasets==2.21.0",
+    "hpsv3==1.0.0",
+    "matplotlib",
+    "peft==0.10.0",
+    "pyarrow==20.0.0",
+    "rich",
+    "tensorboard",
+    "trl==0.8.6",
+]
+
+[[tool.uv.pip.dependency-metadata]]
+# Preserve the wheel's requirements while allowing each backbone's timm pin.
+name = "image-reward"
+version = "1.5"
+requires-dist = [
+    "accelerate>=0.16.0",
+    "datasets>=2.11.0",
+    "diffusers>=0.16.0",
+    "fairscale==0.4.13",
+    "huggingface-hub>=0.13.4",
+    "timm>=0.6.13",
+    "transformers>=4.27.4",
+]

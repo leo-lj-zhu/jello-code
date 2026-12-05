@@ -1,0 +1,23 @@
+{
+  "adapter": {
+    "adaln_offsets": true,
+    "alpha": 4.0,
+    "init_scale": 1.0,
+    "init_seed": 0,
+    "lora_init": "nora",
+    "nora_rank": 192,
+    "rank": 4,
+    "targets": [
+      "attn.qkv",
+      "attn.proj",
+      "mlp.w12",
+      "mlp.w3"
+    ]
+  },
+  "adapter_ref": "learned_states/4b5282d2b4d4fe67da37ec8c66d4fe240b7b3671446a6cdd248146ac044d7cac.safetensors",
+  "adapter_sha256": "4b5282d2b4d4fe67da37ec8c66d4fe240b7b3671446a6cdd248146ac044d7cac",
+  "gates": {
+    "step:10:loop:30:30:3": 1.0
+  },
+  "schema": "loop_dit_rae_adapter_state_v1"
+}

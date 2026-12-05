@@ -1,0 +1,38 @@
+{
+  "adapter": {
+    "adaln_offsets": false,
+    "alpha": 4.0,
+    "init_scale": 1.0,
+    "init_seed": 0,
+    "lora_init": "nora",
+    "nora_method": "device_lowrank",
+    "nora_rank": 192,
+    "rank": 4,
+    "targets": [
+      "attn.q",
+      "attn.k",
+      "attn.v",
+      "attn.proj",
+      "mlp.w1",
+      "mlp.w2",
+      "mlp.w3"
+    ]
+  },
+  "adapter_ref": "learned_states/e2e085aa2d66f77c08c85736d50595e2a7e2d6bbf09d5107457ae172163f71a2.safetensors",
+  "adapter_sha256": "e2e085aa2d66f77c08c85736d50595e2a7e2d6bbf09d5107457ae172163f71a2",
+  "gates": {
+    "step:0:loop:11:26:1": 0.9925634264945984,
+    "step:0:loop:28:28:2": 0.984433650970459,
+    "step:1:loop:10:19:1": 1.0000717639923096,
+    "step:1:loop:22:22:1": 0.9950355887413025,
+    "step:1:loop:28:28:1": 0.9880695939064026,
+    "step:2:loop:11:23:1": 1.0022633075714111,
+    "step:2:loop:26:26:1": 1.0059914588928223,
+    "step:3:loop:28:28:1": 1.0023233890533447,
+    "step:5:loop:2:2:1": 0.996701180934906,
+    "step:5:loop:9:9:2": 1.005260944366455,
+    "step:6:loop:24:25:1": 1.0011755228042603,
+    "step:7:loop:2:2:1": 1.002992868423462
+  },
+  "schema": "loop_dit_rae_adapter_state_v1"
+}

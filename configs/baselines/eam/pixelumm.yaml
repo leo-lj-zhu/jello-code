@@ -1,0 +1,61 @@
+evaluation:
+  evaluator: pixelumm
+  model_name: pixelumm
+  pipeline_name: pixelumm
+  pipeline_weights: models/PixelUMM/S8-F22-R05
+  transformer_weights: models/PixelUMM/S8-F22-R05
+  pixelumm_code_path: PixelUMM
+  pixelumm_llm_path: models/qwen3-8b-config-tokenizer
+  pixelumm_offload_und: false
+  pixelumm_grad_checkpoint: false
+  pixelumm_timestep_shift: 3.0
+  device: cuda
+  devices: auto  # every visible GPU; override with --devices
+  num_blocks: 36
+  denoising_steps: 25
+  reference_steps:
+  - 20
+  - 28
+  height: 256
+  width: 256
+  dtype: bfloat16
+  batch_size: 8
+  images_per_prompt: 1
+  guidance_scale: 3.5
+  prompts: prompts/ImageRewardPrompts.txt
+  num_prompts: 100
+  train_fraction: 0.8
+  split_seed: 0
+  heldout_seed_offset: 1000
+  start_seed: 0
+  seed_step: 1
+  scorer: HPSv3
+  inner_scorer: ImageReward-v1.0
+  hpsv3_batch_size: 1
+  score_batch_size: 16
+  save_images: false
+  measure_tmacs: false
+  loop_damping: block
+  warmup_runs: 0
+  rae_adapter_rank: 4
+  rae_adapter_alpha: 4.0
+  rae_adapter_init_seed: 0
+  rae_adapter_lora_init: nora
+  rae_adapter_nora_rank: 192
+  rae_adapter_nora_method: device_lowrank
+  rae_adapter_adaln_offsets: false
+  rae_adapter_targets:
+  - self_attn.q_proj_moe_gen
+  - self_attn.k_proj_moe_gen
+  - self_attn.v_proj_moe_gen
+  - self_attn.o_proj_moe_gen
+  - mlp_moe_gen.gate_proj
+  - mlp_moe_gen.up_proj
+  - mlp_moe_gen.down_proj
+  rae_adapt_micro_batch_size: 4
+  rae_adapt_grad_checkpoint: false
+  rae_adapt_eam:
+    reward_scale: 17910.538332015156
+    c: 0.51
+  workers_per_device: 1
+  hpsv3_python: .venv-hpsv3/bin/python

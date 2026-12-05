@@ -1,0 +1,40 @@
+evaluation:
+  denoising_steps: 12
+  device: cuda
+  dtype: float32
+  guidance_scale: 1.0
+  height: 224
+  loop_damping: block
+  matmul_precision: high
+  model_name: scale_rae_dit9_8b
+  num_blocks: 32
+  pipeline_weights: nyu-visionx/siglip2_decoder
+  rae_adapter_adaln_offsets: true
+  rae_adapter_alpha: 4.0
+  rae_adapter_init_scale: 1.0
+  rae_adapter_init_seed: 0
+  rae_adapter_lora_init: nora
+  rae_adapter_nora_rank: 192
+  rae_adapter_rank: 4
+  rae_adapter_targets:
+  - attn.qkv
+  - attn.proj
+  - mlp.w12
+  - mlp.w3
+  rae_code_path: Scale-RAE
+  rae_decoder_repo: nyu-visionx/siglip2_decoder
+  rae_diffusion_fp32: true
+  rae_max_new_tokens: 512
+  rae_offload_llm: true
+  rae_prompt_template: Generate an image of {prompt}
+  rae_sampler_schedule: upstream
+  rae_step_dispatch: call_index
+  torch_compile: false
+  transformer_weights: nyu-visionx/Scale-RAE-Qwen7B_DiT9.8B
+  width: 224
+paper:
+  schedule: schedule.json
+  state: state.json
+  genome_sha256: f02cb14d2a72840974085ecf5cd746292f6cfa8f848ec6ce26623b9c1837af6e
+  block_calls: 452
+  hf_repo: JELLO-Loop-DiTs/jello-scale-rae-dit-9.8b

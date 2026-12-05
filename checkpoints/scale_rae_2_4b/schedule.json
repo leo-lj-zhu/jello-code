@@ -1,0 +1,156 @@
+{
+  "num_blocks": 32,
+  "num_steps": 12,
+  "step_genomes": [
+    {
+      "num_blocks": 32,
+      "loops": [
+        {
+          "start": 12,
+          "end": 29,
+          "extra_repeats": 1
+        },
+        {
+          "start": 30,
+          "end": 30,
+          "extra_repeats": 2
+        }
+      ]
+    },
+    {
+      "num_blocks": 32,
+      "loops": [
+        {
+          "start": 13,
+          "end": 30,
+          "extra_repeats": 1
+        }
+      ]
+    },
+    {
+      "num_blocks": 32,
+      "loops": [
+        {
+          "start": 12,
+          "end": 29,
+          "extra_repeats": 1
+        },
+        {
+          "start": 30,
+          "end": 30,
+          "extra_repeats": 2
+        }
+      ]
+    },
+    {
+      "num_blocks": 32,
+      "loops": [
+        {
+          "start": 12,
+          "end": 29,
+          "extra_repeats": 1
+        },
+        {
+          "start": 30,
+          "end": 30,
+          "extra_repeats": 2
+        }
+      ]
+    },
+    {
+      "num_blocks": 32,
+      "loops": [
+        {
+          "start": 13,
+          "end": 29,
+          "extra_repeats": 1
+        },
+        {
+          "start": 31,
+          "end": 31,
+          "extra_repeats": 2
+        }
+      ]
+    },
+    {
+      "num_blocks": 32,
+      "loops": [
+        {
+          "start": 30,
+          "end": 30,
+          "extra_repeats": 2
+        }
+      ]
+    },
+    {
+      "num_blocks": 32,
+      "loops": [
+        {
+          "start": 29,
+          "end": 30,
+          "extra_repeats": 2
+        }
+      ]
+    },
+    {
+      "num_blocks": 32,
+      "loops": [
+        {
+          "start": 30,
+          "end": 30,
+          "extra_repeats": 1
+        }
+      ]
+    },
+    {
+      "num_blocks": 32,
+      "loops": [
+        {
+          "start": 20,
+          "end": 20,
+          "extra_repeats": 2
+        },
+        {
+          "start": 30,
+          "end": 30,
+          "extra_repeats": 3
+        }
+      ]
+    },
+    {
+      "num_blocks": 32,
+      "loops": [
+        {
+          "start": 20,
+          "end": 20,
+          "extra_repeats": 1
+        },
+        {
+          "start": 30,
+          "end": 30,
+          "extra_repeats": 3
+        }
+      ]
+    },
+    {
+      "num_blocks": 32,
+      "loops": [
+        {
+          "start": 30,
+          "end": 30,
+          "extra_repeats": 3
+        }
+      ]
+    },
+    {
+      "num_blocks": 32,
+      "loops": [
+        {
+          "start": 13,
+          "end": 20,
+          "extra_repeats": 1
+        }
+      ]
+    }
+  ]
+}

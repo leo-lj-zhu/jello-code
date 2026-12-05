@@ -1,0 +1,66 @@
+evaluation:
+  batch_size: 8
+  denoising_steps: 25
+  device: cuda
+  devices: auto  # every visible GPU; override with --devices
+  dtype: float32
+  evaluator: scale_rae
+  guidance_scale: 1.0
+  height: 224
+  heldout_seed_offset: 1000
+  hpsv3_batch_size: 1
+  images_per_prompt: 1
+  inner_scorer: ImageReward-v1.0
+  loop_damping: block
+  matmul_precision: high
+  measure_tmacs: false
+  model_name: scale_rae_dit2_4b
+  num_blocks: 32
+  num_prompts: 100
+  pipeline_name: scale_rae
+  pipeline_weights: nyu-visionx/siglip2_decoder
+  prompts: prompts/ImageRewardPrompts.txt
+  rae_adapt_batch_size: 4
+  rae_adapt_grad_checkpoint: true
+  rae_adapter_adaln_offsets: true
+  rae_adapter_alpha: 4.0
+  rae_adapter_init_seed: 0
+  rae_adapter_lora_init: nora
+  rae_adapter_nora_rank: 192
+  rae_adapter_rank: 4
+  rae_adapter_targets:
+  - attn.qkv
+  - attn.proj
+  - mlp.w12
+  - mlp.w3
+  rae_code_path: Scale-RAE
+  rae_decoder_repo: nyu-visionx/siglip2_decoder
+  rae_diffusion_fp32: true
+  rae_gate_lr: 0.001
+  rae_gate_regularizer: 0.0001
+  rae_max_new_tokens: 512
+  rae_prompt_template: Generate an image of {prompt}
+  rae_sampler_schedule: upstream
+  rae_step_dispatch: call_index
+  reference_steps:
+  - 15
+  - 25
+  - 35
+  - 50
+  save_images: false
+  score_batch_size: 16
+  scorer: HPSv3
+  seed_step: 1
+  split_seed: 0
+  start_seed: 0
+  torch_compile: false
+  train_fraction: 0.8
+  transformer_weights: nyu-visionx/Scale-RAE-Qwen1.5B_DiT2.4B
+  warmup_runs: 0
+  width: 224
+  workers_per_device: 1
+  rae_adapt_eam:
+    reward_scale: 8577
+    c: 0.51
+  rae_adapt_micro_batch_size: 1
+  hpsv3_python: .venv-hpsv3/bin/python

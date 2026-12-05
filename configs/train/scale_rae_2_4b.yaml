@@ -1,0 +1,111 @@
+name: scale_rae_2_4b
+evaluation:
+  evaluator: scale_rae
+  device: cuda
+  model_name: scale_rae_dit2_4b
+  transformer_weights: nyu-visionx/Scale-RAE-Qwen1.5B_DiT2.4B
+  pipeline_weights: nyu-visionx/siglip2_decoder
+  pipeline_name: scale_rae
+  rae_code_path: Scale-RAE
+  rae_decoder_repo: nyu-visionx/siglip2_decoder
+  rae_max_new_tokens: 512
+  rae_prompt_template: Generate an image of {prompt}
+  rae_diffusion_fp32: true
+  torch_compile: false
+  matmul_precision: high
+  num_blocks: 32
+  denoising_steps: 25
+  reference_steps:
+  - 15
+  - 25
+  - 35
+  - 50
+  devices: auto  # every visible GPU; override with --devices
+  height: 224
+  width: 224
+  dtype: float32
+  batch_size: 8
+  images_per_prompt: 1
+  guidance_scale: 1.0
+  prompts: prompts/ImageRewardPrompts.txt
+  num_prompts: 100
+  train_fraction: 0.8
+  heldout_seed_offset: 1000
+  split_seed: 0
+  start_seed: 0
+  seed_step: 1
+  scorer: HPSv3
+  score_batch_size: 16
+  save_images: false
+  warmup_runs: 0
+  measure_tmacs: false
+  loop_damping: block
+  rae_sampler_schedule: upstream
+  rae_step_dispatch: call_index
+  rae_adapter_rank: 4
+  rae_adapter_alpha: 4.0
+  rae_adapter_targets:
+  - attn.qkv
+  - attn.proj
+  - mlp.w12
+  - mlp.w3
+  rae_adapter_adaln_offsets: true
+  rae_adapter_init_seed: 0
+  rae_adapter_lora_init: nora
+  rae_adapter_nora_rank: 192
+  rae_adapt_batch_size: 4
+  rae_adapt_grad_checkpoint: true
+  rae_gate_lr: 0.001
+  rae_gate_regularizer: 0.0001
+  inner_scorer: ImageReward-v1.0
+  hpsv3_batch_size: 1
+  rae_carry_optimizer_state: true
+  hpsv3_python: .venv-hpsv3/bin/python
+search:
+  population_size: 64
+  generations: 50
+  mutation_rate: 0.3
+  crossover_rate: 0.7
+  max_loops: 8
+  max_traversals: 8
+  time_specific: true
+  shuffle_seeds: true
+  inheritance: lamarckian
+  inner_steps: 4
+  learning_rate: 5.0e-05
+  weight_decay: 0.0
+  grad_clip: 1.0
+  adaptation_seed: 0
+  seed: 0
+  evaluation_budget: 0
+  cache_scope: run
+  compute_cap: 1600
+  max_extra_block_calls_per_step: 32
+  selection_compute_epsilon: 16
+  checkpoint_path: checkpoint.json
+  seeds:
+    enabled: true
+    strategy: gated
+    equivalent_steps: null
+    families: null
+    boundary_width: 0
+    stratified_random_fill: true
+    k_spacing: uniform
+    seed: null
+  seed_shuffle_stride: 100000
+  seed_shuffle_pool: 1024
+  evolve_num_steps: true
+  min_num_steps: 10
+  max_num_steps: 45
+  num_steps_mutation_rate: 0.25
+  num_steps_delta_weights:
+    -2: 0.1
+    -1: 0.4
+    1: 0.4
+    2: 0.1
+  num_steps_random_reset_rate: 0.0
+  max_num_steps_compute_reference: 50
+  rescore_inner_steps: 0
+run:
+  evaluate_baselines: true
+  resume_strict: true

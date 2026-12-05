@@ -1,0 +1,38 @@
+evaluation:
+  denoising_steps: 8
+  device: cuda
+  diffusionbench_code_path: diffusion-bench
+  diffusionbench_revision: a4a0f5c22e70f7f253f47a5250b478ae5084acd7
+  diffusionbench_timestep_shift: 6.928203230275509
+  dtype: bfloat16
+  guidance_scale: 1.0
+  height: 256
+  loop_damping: block
+  matmul_precision: high
+  model_name: raev2_siglip2_b
+  num_blocks: 30
+  pipeline_name: diffusionbench_rae
+  pipeline_weights: diffusion-bench/diffusion-bench
+  rae_adapter_adaln_offsets: false
+  rae_adapter_alpha: 4.0
+  rae_adapter_init_scale: 1.0
+  rae_adapter_init_seed: 0
+  rae_adapter_lora_init: nora
+  rae_adapter_nora_method: device_lowrank
+  rae_adapter_nora_rank: 192
+  rae_adapter_rank: 4
+  rae_adapter_targets:
+  - attn.q
+  - attn.k
+  - attn.v
+  - attn.proj
+  - mlp.w1
+  - mlp.w2
+  - mlp.w3
+  transformer_weights: diffusion-bench/diffusion-bench
+  width: 256
+paper:
+  schedule: curriculum.schedule.json
+  state: curriculum.state.json
+  genome_sha256: 8a648cb43decfa46f555ed8488652275a5caa6f410d2efdcad90faa09afebf02
+  block_calls: 255

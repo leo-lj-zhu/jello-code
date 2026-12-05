@@ -1,0 +1,7 @@
+# HiDream-O1-Image (FP8 scaled base + fp32 NoRA adapters + 32-px HPSv3 shift crop).
+base: hidream_o1.yaml
+name: hidream_o1_fp8
+evaluation:
+  hidream_fp8_weights: models/HiDream-O1-Image-comfy/checkpoints/hidream_o1_image_fp8_scaled.safetensors
+  hidream_fp8_matmul: true
+  hpsv3_shift_augment: 32

@@ -1,0 +1,22 @@
+# PixelUMM adapters-only ablation (same protocol as RAEv2).
+base: raev2.yaml
+search_config: configs/train/pixelumm.yaml
+num_blocks: 36
+defaults:
+  learning_rate: 5.0e-05
+stages:
+  smoke:
+    noloop_steps:
+    - 32
+    arms:
+    - name: smoke_K32
+      noloop_K: 32
+  main:
+    noloop_steps:
+    - 32
+    arms:
+    - name: adapt_K32_s0
+      noloop_K: 32
+    - name: adapt_K32_s1
+      noloop_K: 32
+      adapt_seed: 1

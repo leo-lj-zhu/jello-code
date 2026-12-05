@@ -1,0 +1,73 @@
+evaluation:
+  evaluator: raev2_siglip2_b
+  device: cuda
+  model_name: raev2_siglip2_b
+  transformer_weights: diffusion-bench/diffusion-bench
+  pipeline_weights: diffusion-bench/diffusion-bench
+  pipeline_name: diffusionbench_rae
+  diffusionbench_code_path: diffusion-bench
+  diffusionbench_revision: a4a0f5c22e70f7f253f47a5250b478ae5084acd7
+  diffusionbench_timestep_shift: 6.928203230275509
+  matmul_precision: high
+  num_blocks: 30
+  denoising_steps: 25
+  reference_steps:
+  - 8
+  - 10
+  - 12
+  - 16
+  - 20
+  - 25
+  - 32
+  devices: auto  # every visible GPU; override with --devices
+  height: 256
+  width: 256
+  dtype: bfloat16
+  batch_size: 8
+  images_per_prompt: 1
+  guidance_scale: 1.0
+  prompts: prompts/ImageRewardPrompts.txt
+  num_prompts: 100
+  train_fraction: 0.8
+  heldout_seed_offset: 1000
+  split_seed: 0
+  start_seed: 0
+  seed_step: 1
+  scorer: HPSv3
+  score_batch_size: 16
+  save_images: false
+  warmup_runs: 0
+  measure_tmacs: false
+  loop_damping: block
+  rae_adapter_rank: 4
+  rae_adapter_alpha: 4.0
+  rae_adapter_targets:
+  - attn.q
+  - attn.k
+  - attn.v
+  - attn.proj
+  - mlp.w1
+  - mlp.w2
+  - mlp.w3
+  rae_adapter_adaln_offsets: false
+  rae_adapter_init_seed: 0
+  rae_adapter_lora_init: nora
+  rae_adapter_nora_rank: 192
+  rae_adapter_nora_method: device_lowrank
+  rae_adapt_batch_size: 32
+  rae_adapt_micro_batch_size: 4
+  rae_adapt_grad_checkpoint: false
+  rae_adapt_eam:
+    reward_scale: 19685.0
+    c: 0.51
+  rae_gate_lr: 0.001
+  rae_gate_regularizer: 0.0001
+  rae_inner_optimizer: adamw
+  rae_carry_optimizer_state: true
+  rae_ema_sigma_rels:
+  - 0.05
+  - 0.1
+  workers_per_device: 2
+  inner_scorer: ImageReward-v1.0
+  hpsv3_batch_size: 1
+  hpsv3_python: .venv-hpsv3/bin/python

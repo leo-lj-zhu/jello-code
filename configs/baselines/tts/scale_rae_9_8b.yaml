@@ -1,0 +1,9 @@
+# Scale-RAE 9.8B test-time-scaling baselines.
+base: scale_rae_2_4b.yaml
+comparison:
+  model_name: scale_rae_dit9_8b
+  transformer_weights: nyu-visionx/Scale-RAE-Qwen7B_DiT9.8B
+  runtime:
+    transformer_weights: nyu-visionx/Scale-RAE-Qwen7B_DiT9.8B
+tts:
+  reference_block_calls: 437

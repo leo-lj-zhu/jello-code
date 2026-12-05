@@ -1,0 +1,134 @@
+{
+  "num_blocks": 17,
+  "num_steps": 20,
+  "step_genomes": [
+    {
+      "num_blocks": 17,
+      "loops": [
+        {
+          "start": 5,
+          "end": 14,
+          "extra_repeats": 1
+        }
+      ]
+    },
+    {
+      "num_blocks": 17,
+      "loops": [
+        {
+          "start": 8,
+          "end": 8,
+          "extra_repeats": 3
+        }
+      ]
+    },
+    {
+      "num_blocks": 17,
+      "loops": [
+        {
+          "start": 3,
+          "end": 3,
+          "extra_repeats": 1
+        }
+      ]
+    },
+    {
+      "num_blocks": 17,
+      "loops": [
+        {
+          "start": 13,
+          "end": 13,
+          "extra_repeats": 2
+        }
+      ]
+    },
+    {
+      "num_blocks": 17,
+      "loops": []
+    },
+    {
+      "num_blocks": 17,
+      "loops": []
+    },
+    {
+      "num_blocks": 17,
+      "loops": []
+    },
+    {
+      "num_blocks": 17,
+      "loops": []
+    },
+    {
+      "num_blocks": 17,
+      "loops": []
+    },
+    {
+      "num_blocks": 17,
+      "loops": [
+        {
+          "start": 7,
+          "end": 7,
+          "extra_repeats": 1
+        }
+      ]
+    },
+    {
+      "num_blocks": 17,
+      "loops": []
+    },
+    {
+      "num_blocks": 17,
+      "loops": []
+    },
+    {
+      "num_blocks": 17,
+      "loops": [
+        {
+          "start": 1,
+          "end": 1,
+          "extra_repeats": 1
+        }
+      ]
+    },
+    {
+      "num_blocks": 17,
+      "loops": []
+    },
+    {
+      "num_blocks": 17,
+      "loops": []
+    },
+    {
+      "num_blocks": 17,
+      "loops": [
+        {
+          "start": 1,
+          "end": 1,
+          "extra_repeats": 1
+        }
+      ]
+    },
+    {
+      "num_blocks": 17,
+      "loops": []
+    },
+    {
+      "num_blocks": 17,
+      "loops": []
+    },
+    {
+      "num_blocks": 17,
+      "loops": []
+    },
+    {
+      "num_blocks": 17,
+      "loops": [
+        {
+          "start": 2,
+          "end": 3,
+          "extra_repeats": 1
+        }
+      ]
+    }
+  ]
+}

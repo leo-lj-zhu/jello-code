@@ -1,0 +1,106 @@
+comparison:
+  model_name: minit2i_b16
+  transformer_weights: models/minit2i_b16_mf_torch
+  height: 512
+  width: 512
+  denoising_steps: 4
+  bon_samples: 2
+  methods:
+  - bon
+  - psp
+  - glass_fks
+  prompts: prompts/ImageRewardPrompts.txt
+  num_prompts: 100
+  start_seed: 7654321
+  seed_step: 1
+  reward_name: ImageReward-v1.0
+  loop_genome: null
+  transition:
+    num_transitions: 4
+    boundary_steps:
+    - 1
+    - 2
+    - 3
+    rho: 0.4
+    potential: max
+    reward_scale: 10.0
+    ess_threshold: 1.0
+    inner_solver: euler
+    reuse_preview: true
+  runtime:
+    device: cuda
+    dtype: float32
+    guidance_scale: 12.0
+    num_blocks: 17
+    transformer_weights: models/minit2i_b16_mf_torch
+    pipeline_weights: models/minit2i_b16_mf_torch
+    pipeline_name: minit2i
+    minit2i_revision: 5b4da2870d1554992670d1005567e9d55b1b37bb
+    minit2i_attention: sdpa
+    minit2i_variant: mf
+    batch_size: 16
+    record_batch: 16
+    score_batch_size: 32
+tts:
+  reference_block_calls: 68
+  budgets:
+    single:
+      bon:
+        num_steps: 4
+        num_candidates: 1
+    main:
+      bon:
+        num_steps: 4
+        num_candidates: 2
+      psp:
+        num_steps: 4
+        num_candidates: 2
+        initial_candidates: 4
+        prune_steps:
+        - 1
+        - 2
+        keep_counts:
+        - 2
+        - 1
+      glass_fks:
+        num_steps: 4
+        num_particles: 2
+        num_transitions: 4
+        boundary_steps:
+        - 1
+        - 2
+        - 3
+        rho: 0.4
+        potential: max
+        reward_scale: 10.0
+        ess_threshold: 1.0
+        inner_solver: euler
+        reuse_preview: true
+    generous:
+      bon:
+        num_steps: 4
+        num_candidates: 4
+      psp:
+        num_steps: 4
+        num_candidates: 4
+        initial_candidates: 8
+        prune_steps:
+        - 1
+        - 2
+        keep_counts:
+        - 4
+        - 2
+      glass_fks:
+        num_steps: 4
+        num_particles: 4
+        num_transitions: 4
+        boundary_steps:
+        - 1
+        - 2
+        - 3
+        rho: 0.4
+        potential: max
+        reward_scale: 10.0
+        ess_threshold: 1.0
+        inner_solver: euler
+        reuse_preview: true

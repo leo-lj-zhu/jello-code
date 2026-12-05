@@ -1,0 +1,93 @@
+comparison:
+  model_name: pixelumm
+  height: 256
+  width: 256
+  denoising_steps: 16
+  bon_samples: 2
+  methods:
+  - bon
+  - psp
+  - glass_fks
+  prompts: prompts/ImageRewardPrompts.txt
+  num_prompts: 100
+  start_seed: 7654321
+  seed_step: 1
+  reward_name: ImageReward-v1.0
+  loop_genome: null
+  transition:
+    num_transitions: 4
+    rho: 0.4
+    potential: max
+    reward_scale: 10.0
+    ess_threshold: 1.0
+    inner_solver: dpm2m
+    reuse_preview: true
+  runtime:
+    device: cuda
+    dtype: bfloat16
+    guidance_scale: 3.5
+    transformer_weights: models/PixelUMM/S8-F22-R05
+    pipeline_weights: models/PixelUMM/S8-F22-R05
+    pixelumm_code_path: PixelUMM
+    pixelumm_llm_path: models/qwen3-8b-config-tokenizer
+    pixelumm_timestep_shift: 3.0
+    pixelumm_offload_und: false
+    pixelumm_grad_checkpoint: false
+    matmul_precision: high
+    num_blocks: 36
+    batch_size: 64
+    record_batch: 32
+    context_cache_size: 4
+    score_batch_size: 64
+tts:
+  reference_block_calls: 1124
+  budgets:
+    main:
+      bon:
+        num_steps: 16
+        num_candidates: 2
+      psp:
+        num_steps: 16
+        num_candidates: 2
+      glass_fks:
+        num_steps: 16
+        num_particles: 2
+        num_transitions: 4
+        rho: 0.4
+        potential: max
+        reward_scale: 10.0
+        ess_threshold: 1.0
+        inner_solver: dpm2m
+        reuse_preview: true
+    generous:
+      bon:
+        num_steps: 28
+        num_candidates: 4
+      psp:
+        num_steps: 28
+        num_candidates: 4
+      glass_fks:
+        num_steps: 28
+        num_particles: 4
+        num_transitions: 4
+        rho: 0.4
+        potential: max
+        reward_scale: 10.0
+        ess_threshold: 1.0
+        inner_solver: dpm2m
+        reuse_preview: true
+    glass_fks_n4:
+      glass_fks:
+        num_steps: 8
+        num_particles: 4
+        num_transitions: 4
+        rho: 0.4
+        potential: max
+        reward_scale: 10.0
+        ess_threshold: 1.0
+        inner_solver: dpm2m
+        reuse_preview: true
+    single:
+      bon:
+        num_steps: 28
+        num_candidates: 1

@@ -1,0 +1,37 @@
+prompts_manifest: vbench/prompts/vbench_gpt_enhanced.json
+seed_base: 20261003
+videos_per_prompt: 5
+model:
+  checkpoint: models/PixelUMM/S8-F22-R05
+  code_path: PixelUMM
+  llm_path: models/qwen3-8b-config-tokenizer
+video:
+  frames: 96
+  height: 176
+  width: 320
+  fps: 24.0
+  cfg: 6.0
+  shift: 10.0
+  negative_prompt_file: PixelUMM/experiments/s8_f22_r07/t2v_negative_prompt.txt
+adapters:
+  config: runs/pixelumm/config.json
+  state_dir: checkpoints/pixelumm/learned_states
+arms:
+  dense:
+    sampler: dpm
+    steps: 32
+  jello:
+    sampler: dpm
+    adapters: true
+    schedule: checkpoints/pixelumm/schedule.json
+    state: checkpoints/pixelumm/state.json
+  eam:
+    sampler: dpm
+    adapters: true
+    steps: 18
+    state: inputs/video/eam.state.json
+  eam_jello:
+    sampler: dpm
+    adapters: true
+    schedule: checkpoints/pixelumm/curriculum.schedule.json
+    state: checkpoints/pixelumm/curriculum.state.json

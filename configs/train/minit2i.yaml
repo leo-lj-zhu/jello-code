@@ -1,0 +1,5 @@
+# MiniT2I stage 2: the parent search with the 16-pixel HPSv3 shift augmentation.
+base: minit2i_parent.yaml
+name: minit2i
+evaluation:
+  hpsv3_shift_augment: 16

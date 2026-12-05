@@ -1,0 +1,51 @@
+evaluation:
+  evaluator: minit2i_b16
+  model_name: minit2i_b16
+  transformer_weights: MiniT2I/MiniT2I
+  pipeline_weights: MiniT2I/MiniT2I
+  pipeline_name: minit2i
+  device: cuda
+  devices: auto  # every visible GPU; override with --devices
+  minit2i_revision: 5b4da2870d1554992670d1005567e9d55b1b37bb
+  minit2i_attention: sdpa
+  num_blocks: 17
+  denoising_steps: 100
+  reference_steps:
+  - 30
+  - 50
+  - 70
+  - 100
+  height: 512
+  width: 512
+  dtype: bfloat16
+  batch_size: 8
+  images_per_prompt: 1
+  guidance_scale: 2.5
+  prompts: prompts/ImageRewardPrompts.txt
+  num_prompts: 100
+  train_fraction: 0.8
+  heldout_seed_offset: 1000
+  start_seed: 0
+  seed_step: 1
+  scorer: HPSv3
+  inner_scorer: ImageReward-v1.0
+  hpsv3_batch_size: 1
+  score_batch_size: 8
+  save_images: false
+  measure_tmacs: false
+  loop_damping: block
+  warmup_runs: 0
+  rae_adapter_rank: 4
+  rae_adapter_alpha: 4.0
+  rae_adapter_init_seed: 0
+  rae_adapter_lora_init: nora
+  rae_adapter_nora_rank: 192
+  rae_adapter_nora_method: device_lowrank
+  rae_adapter_adaln_offsets: false
+  rae_adapt_micro_batch_size: 4
+  rae_adapt_grad_checkpoint: false
+  rae_adapt_eam:
+    reward_scale: 138706
+    c: 0.51
+  workers_per_device: 2
+  hpsv3_python: .venv-hpsv3/bin/python

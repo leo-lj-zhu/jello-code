@@ -1,0 +1,9 @@
+# Scale-RAE 9.8B EAM baseline.
+base: scale_rae_2_4b.yaml
+evaluation:
+  model_name: scale_rae_dit9_8b
+  num_prompts: 60
+  train_fraction: 0.6666666666666666
+  transformer_weights: nyu-visionx/Scale-RAE-Qwen7B_DiT9.8B
+  rae_adapt_eam:
+    reward_scale: 30651

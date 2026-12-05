@@ -1,0 +1,49 @@
+{
+  "adapter": {
+    "adaln_offsets": false,
+    "alpha": 4.0,
+    "init_scale": 1.0,
+    "init_seed": 0,
+    "lora_init": "nora",
+    "nora_method": "device_lowrank",
+    "nora_rank": 192,
+    "rank": 4,
+    "targets": [
+      "self_attn.q_proj_moe_gen",
+      "self_attn.k_proj_moe_gen",
+      "self_attn.v_proj_moe_gen",
+      "self_attn.o_proj_moe_gen",
+      "mlp_moe_gen.gate_proj",
+      "mlp_moe_gen.up_proj",
+      "mlp_moe_gen.down_proj"
+    ]
+  },
+  "adapter_ref": "learned_states/0234f6709bfd63f7c9f007a8cc88533827fe6abb99f24d8caf63847ef49a47a2.safetensors",
+  "adapter_sha256": "0234f6709bfd63f7c9f007a8cc88533827fe6abb99f24d8caf63847ef49a47a2",
+  "gates": {
+    "step:0:loop:13:18:1": 0.9976707100868225,
+    "step:0:loop:30:30:1": 1.0057836771011353,
+    "step:13:loop:32:32:1": 0.9977424144744873,
+    "step:14:loop:31:31:1": 1.0035502910614014,
+    "step:14:loop:3:4:1": 0.9949015378952026,
+    "step:15:loop:1:2:1": 0.9971786141395569,
+    "step:15:loop:5:5:1": 1.0070769786834717,
+    "step:1:loop:13:18:1": 0.9998003244400024,
+    "step:1:loop:30:31:1": 0.9968346357345581,
+    "step:2:loop:13:18:1": 0.9882363080978394,
+    "step:2:loop:30:30:1": 0.9975994825363159,
+    "step:3:loop:13:18:1": 0.9945901036262512,
+    "step:3:loop:30:30:1": 1.001220941543579,
+    "step:4:loop:13:18:1": 0.9989739656448364,
+    "step:4:loop:30:30:1": 1.0019207000732422,
+    "step:5:loop:13:18:1": 1.0017539262771606,
+    "step:5:loop:30:30:1": 0.9997451305389404,
+    "step:5:loop:9:9:1": 0.9990191459655762,
+    "step:6:loop:13:18:1": 0.9992400407791138,
+    "step:6:loop:30:30:1": 1.0027467012405396,
+    "step:6:loop:9:9:1": 1.0031434297561646,
+    "step:7:loop:17:17:1": 1.001047968864441,
+    "step:8:loop:17:17:1": 0.9995701313018799
+  },
+  "schema": "loop_dit_rae_adapter_state_v1"
+}

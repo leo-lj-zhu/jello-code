@@ -1,0 +1,26 @@
+{
+  "_comment": "Measured LightningDiT MACs. Inputs captured from a real generation, so shapes are the ones the run used. calflops does not hook SDPA, so QK^T/AV are added analytically.",
+  "model": "nyu-visionx/Scale-RAE-Qwen1.5B_DiT2.4B",
+  "profiler": "calflops + analytic SDPA",
+  "resolution": [
+    224,
+    224
+  ],
+  "guidance_scale": 1.0,
+  "batch": 1,
+  "tokens": 256,
+  "hidden": 2048,
+  "heads": 32,
+  "num_blocks": 32,
+  "dit_params": 2435420608,
+  "block_params": 75532970,
+  "block_macs_calflops": 19326828544.0,
+  "block_macs_sdpa_analytic": 268435456,
+  "block_macs_total": 19595264000.0,
+  "fixed_macs_per_call": 3360686080.0,
+  "dit_macs_total": 630409134080.0,
+  "fixed_fraction_of_call": 0.005330960321354613,
+  "conversion": "tmacs_per_image = (block_traversals * block_macs_total + denoiser_calls * fixed_macs_per_call) / 1e12, where denoiser_calls = denoising_steps - 1",
+  "cfg_rows_per_image": 1,
+  "measured_on": "2026-09-16"
+}

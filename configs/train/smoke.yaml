@@ -1,0 +1,51 @@
+name: smoke
+evaluation:
+  evaluator: dummy
+  device: cpu
+  model_name: minit2i_b16
+  transformer_weights: ''
+  pipeline_weights: ''
+  pipeline_name: minit2i_b16
+  num_blocks: 17
+  denoising_steps: 20
+  reference_steps:
+  - 20
+  - 50
+  devices: null
+  height: 512
+  width: 512
+  dtype: float32
+  batch_size: 100
+  images_per_prompt: 1
+  guidance_scale: 4.5
+  prompts: prompts/ImageRewardPrompts.txt
+  num_prompts: 100
+  train_fraction: 0.8
+  split_seed: 0
+  start_seed: 0
+  seed_step: 1
+  scorer: ImageReward-v1.0
+  score_batch_size: 256
+search:
+  population_size: 12
+  generations: 5
+  mutation_rate: 0.3
+  crossover_rate: 0.7
+  max_loops: 4
+  max_traversals: 3
+  time_specific: true
+  seed: 0
+  cache_scope: run
+  compute_cap: null
+  checkpoint_path: checkpoint.json
+  seeds:
+    enabled: true
+    seed: null
+    strategy: local
+    equivalent_steps: null
+    families: null
+    boundary_width: 2
+    stratified_random_fill: true
+run:
+  evaluate_baselines: true
+  resume_strict: true

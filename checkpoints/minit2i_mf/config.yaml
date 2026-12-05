@@ -1,0 +1,41 @@
+evaluation:
+  denoising_steps: 3
+  device: cuda
+  dtype: float32
+  guidance_scale: 12.0
+  height: 512
+  loop_damping: block
+  minit2i_attention: sdpa
+  minit2i_revision: 5b4da2870d1554992670d1005567e9d55b1b37bb
+  minit2i_variant: mf
+  model_name: minit2i_b16
+  num_blocks: 17
+  pipeline_name: minit2i
+  pipeline_weights: models/minit2i_b16_mf_torch
+  rae_adapter_adaln_offsets: false
+  rae_adapter_alpha: 4.0
+  rae_adapter_init_scale: 1.0
+  rae_adapter_init_seed: 0
+  rae_adapter_lora_init: nora
+  rae_adapter_nora_method: device_lowrank
+  rae_adapter_nora_rank: 192
+  rae_adapter_rank: 4
+  rae_adapter_targets:
+  - img_qkv
+  - txt_qkv
+  - img_attn_proj
+  - txt_attn_proj
+  - img_mlp.w1
+  - img_mlp.w2
+  - img_mlp.w3
+  - txt_mlp.w1
+  - txt_mlp.w2
+  - txt_mlp.w3
+  transformer_weights: models/minit2i_b16_mf_torch
+  width: 512
+paper:
+  schedule: schedule.json
+  state: state.json
+  genome_sha256: d6ba0d00312146fc272169f379629215af5991690f84bdbe3c1a357d2e531120
+  block_calls: 57
+  hf_repo: JELLO-Loop-DiTs/jello-minit2i-meanflow

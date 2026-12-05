@@ -1,0 +1,37 @@
+{
+  "adapter": {
+    "adaln_offsets": false,
+    "alpha": 4.0,
+    "init_scale": 1.0,
+    "init_seed": 0,
+    "lora_init": "nora",
+    "nora_method": "device_lowrank",
+    "nora_rank": 192,
+    "rank": 4,
+    "targets": [
+      "img_qkv",
+      "txt_qkv",
+      "img_attn_proj",
+      "txt_attn_proj",
+      "img_mlp.w1",
+      "img_mlp.w2",
+      "img_mlp.w3",
+      "txt_mlp.w1",
+      "txt_mlp.w2",
+      "txt_mlp.w3"
+    ]
+  },
+  "adapter_ref": "learned_states/4f2671b5e1c7032c86fe91d9054c569cc66f133c9e92ecd0140949c04df5a41e.safetensors",
+  "adapter_sha256": "4f2671b5e1c7032c86fe91d9054c569cc66f133c9e92ecd0140949c04df5a41e",
+  "gates": {
+    "step:0:loop:5:14:1": 1.011351227760315,
+    "step:12:loop:1:1:1": 1.004292368888855,
+    "step:15:loop:1:1:1": 1.0047516822814941,
+    "step:19:loop:2:3:1": 1.0000478029251099,
+    "step:1:loop:8:8:3": 0.9984145760536194,
+    "step:2:loop:3:3:1": 0.9955570101737976,
+    "step:3:loop:13:13:2": 0.9970884919166565,
+    "step:9:loop:7:7:1": 0.9974045157432556
+  },
+  "schema": "loop_dit_rae_adapter_state_v1"
+}
