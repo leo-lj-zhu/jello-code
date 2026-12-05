@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://leo-lj-zhu.github.io/jello/"><img src="https://img.shields.io/badge/Project-Website-2563eb.svg" alt="Project Website"></a>
+  <a href="https://jello-diffusion.github.io/"><img src="https://img.shields.io/badge/Project-Website-2563eb.svg" alt="Project Website"></a>
   <a href="https://huggingface.co/JELLO-Loop-DiTs"><img src="https://img.shields.io/badge/Checkpoints-Hugging%20Face-f59e0b.svg" alt="Hugging Face Checkpoints"></a>
   <!-- Update arXiv link once published -->
   <a href="#"><img src="https://img.shields.io/badge/Paper-arXiv%20(coming%20soon)-b31b1b.svg" alt="arXiv"></a>
@@ -28,7 +28,7 @@ We introduce **JELLO (Jointly Evolving Loops via Lamarckian Optimization)**, whi
 - **Combines with reward fine-tuning and TTS.** EAM + JELLO beats EAM on DPG-Bench, HPSv3, and PickScore on all five backbones at equal or fewer block calls, and swapping the no-loop model for JELLO improves DPG-Bench and PickScore for every TTS sampler on all five backbones.
 - **Zero-shot transfer from images to video.** PixelUMM's schedule and adapters are learned on images only and transfer to video with no further training, raising overall VBench from 81.92 to 82.29 over a 32-step no-loop baseline that uses slightly more compute.
 
-At inference time, JELLO runs a single forward pass with the learned schedule and merged adapters—no reward model, search, or reranking. See the [project website](https://leo-lj-zhu.github.io/jello/) for interactive qualitative comparisons, Pareto frontiers, and learned loop schedules.
+At inference time, JELLO runs a single forward pass with the learned schedule and merged adapters—no reward model, search, or reranking. See the [project website](https://jello-diffusion.github.io/) for interactive qualitative comparisons, Pareto frontiers, and learned loop schedules.
 
 ---
 
